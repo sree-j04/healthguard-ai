@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthGuard AI – Clinical Decision Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="32" height="32" rx="8" fill="#0D7D55" />
+                <path
+                  d="M16 7v18M7 16h18"
+                  stroke="white"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-name">HealthGuard</span>
+              <span class="logo-sub">AI · Clinical DSS</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="quick-actions">
+          <p class="nav-label">Example Queries — click to send</p>
+          <button
+            class="quick-btn"
+            data-prompt="Check drug interaction between warfarin and amiodarone"
+          >
+            <span class="qb-icon">💊</span>
+            <span class="qb-text">
+              <strong>Drug Interaction Check</strong>
+              <small>Warfarin + Amiodarone</small>
+            </span>
+          </button>
+          <button
+            class="quick-btn"
+            data-prompt="Patient presenting with chest pain, diaphoresis, and left arm pain. HR 110, BP 90/60. What is the triage level and immediate steps?"
+          >
+            <span class="qb-icon">🔴</span>
+            <span class="qb-text">
+              <strong>Triage Assessment</strong>
+              <small>Chest pain, low BP</small>
+            </span>
+          </button>
+          <button
+            class="quick-btn"
+            data-prompt="Interpret these lab results: Potassium 6.4, Creatinine 3.8, BUN 52. What are the concerns?"
+          >
+            <span class="qb-icon">🧪</span>
+            <span class="qb-text">
+              <strong>Lab Interpretation</strong>
+              <small>K+ 6.4, Cr 3.8, BUN 52</small>
+            </span>
+          </button>
+          <button
+            class="quick-btn"
+            data-prompt="What is the ICD-10 code for sepsis and what is the Sepsis-3 Hour-1 Bundle?"
+          >
+            <span class="qb-icon">📋</span>
+            <span class="qb-text">
+              <strong>ICD-10 & Protocols</strong>
+              <small>Sepsis-3 bundle</small>
+            </span>
+          </button>
+          <button
+            class="quick-btn"
+            data-prompt="Patient on metformin needs CT with contrast. What precautions are needed?"
+          >
+            <span class="qb-icon">⚠️</span>
+            <span class="qb-text">
+              <strong>Contrast + Metformin</strong>
+              <small>Pre-procedure safety</small>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="disclaimer-box">
+            <strong>⚕️ Clinical Use Only</strong>
+            <p>
+              This tool supports—not replaces—licensed clinician judgment. All
+              decisions require physician review.
+            </p>
+          </div>
+          <button id="clearBtn" class="clear-btn">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14H6L5 6"></path>
+              <path d="M10 11v6M14 11v6"></path>
+            </svg>
+            Clear Session
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN AREA -->
+      <main class="chat-main">
+        <header class="chat-header">
+          <div class="header-info">
+            <h1>Clinical Decision Support</h1>
+            <p class="header-sub">
+              Drug interactions · Lab interpretation · Triage · ICD-10
+            </p>
+          </div>
+          <div class="header-status">
+            <span class="status-dot"></span>
+            <span class="status-text">System Online</span>
+          </div>
+        </header>
+
+        <!-- HOME SCREEN (shown when no messages) -->
+        <div class="home-screen" id="homeScreen">
+          <div class="home-hero">
+            <div class="home-logo">
+              <svg
+                viewBox="0 0 56 56"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="56" height="56" rx="14" fill="#0D7D55" />
+                <path
+                  d="M28 12v32M12 28h32"
+                  stroke="white"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h2>HealthGuard AI</h2>
+            <p class="home-tagline">
+              An AI assistant for clinical staff. Ask questions about drug
+              interactions, lab results, patient triage, or care protocols — and
+              get structured, evidence-based answers instantly.
+            </p>
+          </div>
+
+          <div class="home-capabilities">
+            <div class="cap-card">
+              <div class="cap-icon">💊</div>
+              <div class="cap-body">
+                <strong>Drug Interaction Checks</strong>
+                <p>
+                  Type two or more medications and HealthGuard will flag any
+                  known interactions, their severity (High / Moderate / Low),
+                  and what clinical action to take.
+                </p>
+                <div class="cap-example">
+                  Try: "Does warfarin interact with ciprofloxacin?"
+                </div>
+              </div>
+            </div>
+            <div class="cap-card">
+              <div class="cap-icon">🧪</div>
+              <div class="cap-body">
+                <strong>Lab Result Interpretation</strong>
+                <p>
+                  Paste a patient's lab values and HealthGuard explains whether
+                  each result is normal, concerning, or critical — with clinical
+                  context and next steps.
+                </p>
+                <div class="cap-example">
+                  Try: "Sodium 118, Potassium 6.1, Troponin 0.9 — what do these
+                  mean?"
+                </div>
+              </div>
+            </div>
+            <div class="cap-card">
+              <div class="cap-icon">🔴</div>
+              <div class="cap-body">
+                <strong>Patient Triage Support</strong>
+                <p>
+                  Describe a patient's symptoms and vital signs. HealthGuard
+                  uses the Emergency Severity Index (ESI) to suggest an urgency
+                  level and immediate action steps.
+                </p>
+                <div class="cap-example">
+                  Try: "68-year-old, BP 80/50, HR 130, diaphoretic and confused.
+                  Triage level?"
+                </div>
+              </div>
+            </div>
+            <div class="cap-card">
+              <div class="cap-icon">📋</div>
+              <div class="cap-body">
+                <strong>Protocols & ICD-10 Codes</strong>
+                <p>
+                  Look up evidence-based care protocols (Sepsis-3, stroke, ACS)
+                  and get the correct ICD-10 diagnosis codes for clinical
+                  documentation.
+                </p>
+                <div class="cap-example">
+                  Try: "What's the Hour-1 Sepsis Bundle and the ICD-10 code?"
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-how">
+            <p class="home-how-title">How to use it</p>
+            <div class="how-steps">
+              <div class="how-step">
+                <span class="step-num">1</span>
+                <span
+                  >Type your clinical question in the box below, or click an
+                  <strong>Example Query</strong> in the left panel to load and
+                  send a pre-built question.</span
+                >
+              </div>
+              <div class="how-step">
+                <span class="step-num">2</span>
+                <span
+                  >HealthGuard searches its clinical knowledge base (drug
+                  database, lab reference ranges, triage protocols) then
+                  generates a structured response.</span
+                >
+              </div>
+              <div class="how-step">
+                <span class="step-num">3</span>
+                <span
+                  >You can ask follow-up questions — the AI remembers the full
+                  conversation until you click
+                  <strong>Clear Session</strong>.</span
+                >
+              </div>
+            </div>
+            <div class="hipaa-note">
+              <span>🔒</span>
+              <span
+                >HIPAA Reminder: Do not enter real patient names, MRN numbers,
+                dates of birth, or any other identifying information.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- CHAT MESSAGES (hidden until first message) -->
+        <div
+          class="messages-container"
+          id="messages"
+          style="display: none"
+        ></div>
+
+        <!-- TYPING INDICATOR -->
+        <div
+          class="typing-indicator"
+          id="typingIndicator"
+          style="display: none"
+        >
+          <div class="typing-avatar">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+              <rect width="24" height="24" rx="6" fill="#0D7D55" />
+              <path
+                d="M12 5v14M5 12h14"
+                stroke="white"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <span class="typing-label">Analyzing clinical data...</span>
+        </div>
+
+        <!-- INPUT AREA -->
+        <div class="input-area">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Ask about drug interactions, lab values, triage, or protocols..."
+              rows="1"
+              maxlength="2000"
+            ></textarea>
+            <div class="input-controls">
+              <span class="char-count" id="charCount">0 / 2000</span>
+              <button id="sendBtn" class="send-btn" disabled>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="input-footer">
+            <span class="input-hint"
+              >Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new
+              line</span
+            >
+            <span class="input-disclaimer"
+              >For clinical staff use only · Not for patient self-service</span
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
